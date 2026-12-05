@@ -44,7 +44,10 @@ for k, v in example_tests.items():
     ans = count_steps(k)
     assert ans == v
 
-print(count_steps(program))
+print("\nDay 2")
+print("=" * 40)
+print(f"Example checks: {len(example_tests)} passed")
+print(f"\nPart 1 — Total steps: {count_steps(program):,}")
 
 
 def build_order(cycle=set_cycle):
@@ -54,12 +57,13 @@ def build_order(cycle=set_cycle):
 
 
 order = build_order()
-print(build_order())
+print(f"\nColor priorities: {build_order()}")
 
 p = "vrvbvg"
 
-print(sorted(p, key=lambda c: order[c]))
+print(f"Ordering example: {p} → {''.join(sorted(p, key=lambda c: order[c]))}")
 
 
 sorted_program = sorted(program, key=lambda c: order[c])
-print(count_steps(sorted_program))
+print(f"\nPart 2 — Total steps: {count_steps(sorted_program):,}")
+print("=" * 40)
