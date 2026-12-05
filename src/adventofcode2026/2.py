@@ -50,8 +50,7 @@ print(count_steps(program))
 def build_order(cycle=set_cycle):
     """First in cycle always farthest then best is the rest of the cycle reversed"""
     cycle_list = list(reversed(cycle))
-    cycle_list.pop()
-    return {cycle[0]: 0, **{w: i + 1 for i, w in enumerate(cycle_list)}}
+    return {cycle_list.pop(): 0, **{w: i + 1 for i, w in enumerate(cycle_list)}}
 
 
 order = build_order()
