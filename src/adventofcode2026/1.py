@@ -29,6 +29,8 @@ example_input = [
 
 
 n = 3
+
+
 def common(item_ids, n: int, reverse: bool):
     counts: dict[int, int] = {}
     for i in item_ids:
@@ -36,18 +38,18 @@ def common(item_ids, n: int, reverse: bool):
     return sorted(counts, key=counts.get, reverse=reverse)[:n]
 
 
-print(f'{n} MOST COMMON')
+print(f"{n} MOST COMMON")
 ans = common(example_input, n, True)
 print(prod(ans))
 
 
-with open('1_input.txt', mode='r') as f:
+with open("1_input.txt", mode="r") as f:
     item_ids = [int(i) for i in f.readlines()]
 
 ans = common(item_ids, n, True)
 print(prod(ans))
 
-print(f'\n{n} LEAST COMMON')
+print(f"\n{n} LEAST COMMON")
 
 ans = common(example_input, n, False)
 print(prod(ans))
